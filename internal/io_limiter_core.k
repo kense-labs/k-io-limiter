@@ -1,4 +1,4 @@
-namespace core;
+namespace io_limiter_core;
 import std;
 
 fn refill_capped(cur: i64, burst: i64, rate: i64, dt: i64) -> i64 {

@@ -1,6 +1,6 @@
 namespace io_limiter;
 import std;
-import .internal.core;
+import .internal.io_limiter_core;
 
 struct Limiter {
     burst:          i64 = 16,
@@ -26,7 +26,7 @@ fn take_quota(lim: Limiter&, now_tick: i64, bytes: i64, granted: i64&) -> i64 {
         return 2;
     }
     let dt = now_tick - lim.last_tick;
-    lim.tokens = core::refill_capped(lim.tokens, lim.burst, lim.rate_per_tick, dt);
+    lim.tokens = io_limiter_core::refill_capped(lim.tokens, lim.burst, lim.rate_per_tick, dt);
     lim.last_tick = now_tick;
     if bytes > lim.tokens {
         return 3;
@@ -39,5 +39,5 @@ fn take_quota(lim: Limiter&, now_tick: i64, bytes: i64, granted: i64&) -> i64 {
 
 fn wait_ticks_for(lim: Limiter, bytes: i64) -> i64 {
     if bytes <= lim.tokens { return 0; }
-    return core::ticks_needed(bytes - lim.tokens, lim.rate_per_tick);
+    return io_limiter_core::ticks_needed(bytes - lim.tokens, lim.rate_per_tick);
 }
