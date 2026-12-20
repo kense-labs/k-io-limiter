@@ -1,0 +1,20 @@
+import std;
+import io_limiter from "..";
+
+fn main() {
+    var lim = io_limiter::Limiter { burst: 10, rate_per_tick: 3, tokens: 4, last_tick: 10, consumed_total: 0 };
+    var g: i64 = 0;
+    // 01: refill 2 ticks (+6 -> 10 capped) and consume 10
+    assert(io_limiter::take_quota(lim, 12, 10, g) == 0 && g == 10 && lim.tokens == 0);
+    // 02: quota exhausted and clock regression diagnostics
+    let rc_q = io_limiter::take_quota(lim, 13, 5, g);
+    assert(rc_q == 3 && g == 0 && lim.tokens == 3);
+    assert(io_limiter::limiter_diagnostic(rc_q) == "quota exhausted");
+    assert(io_limiter::wait_ticks_for(lim, 5) == 1);
+    let rc_clk = io_limiter::take_quota(lim, 12, 1, g);
+    assert(rc_clk == 2 && io_limiter::limiter_diagnostic(rc_clk) == "clock regression");
+    // 03: isolated replay
+    var lim2 = io_limiter::Limiter { burst: 5, rate_per_tick: 2, tokens: 1, last_tick: 0, consumed_total: 0 };
+    assert(io_limiter::take_quota(lim2, 2, 5, g) == 0 && g == 5 && lim2.tokens == 0);
+    print("E2E OK");
+}
