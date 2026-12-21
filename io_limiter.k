@@ -10,14 +10,14 @@ struct Limiter {
     consumed_total: i64 = 0,
 }
 
-fn limiter_diagnostic(rc: i64) -> const u8[:] {
+inline fn limiter_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid limiter config or request"; }
     if rc == 2 { return "clock regression"; }
     return "quota exhausted";
 }
 
-fn take_quota(lim: Limiter&, now_tick: i64, bytes: i64, granted: i64&) -> i64 {
+inline fn take_quota(lim: Limiter&, now_tick: i64, bytes: i64, granted: i64&) -> i64 {
     granted = 0;
     if lim.burst < 1 || lim.rate_per_tick < 0 || lim.tokens < 0 || lim.tokens > lim.burst || bytes < 0 {
         return 1;
@@ -37,7 +37,7 @@ fn take_quota(lim: Limiter&, now_tick: i64, bytes: i64, granted: i64&) -> i64 {
     return 0;
 }
 
-fn wait_ticks_for(lim: Limiter, bytes: i64) -> i64 {
+inline fn wait_ticks_for(lim: Limiter, bytes: i64) -> i64 {
     if bytes <= lim.tokens { return 0; }
     return io_limiter_core::ticks_needed(bytes - lim.tokens, lim.rate_per_tick);
 }
