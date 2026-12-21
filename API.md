@@ -3,8 +3,13 @@
 建议导入名为 `io_limiter`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-take_quota(input, options) -> Result
-limiter_diagnostic(error) -> Diagnostic
+take_quota(lim&, now_tick, bytes, granted&) -> i64
+take_up_to(lim&, now_tick, max_bytes, granted&) -> i64
+available(lim, now_tick) -> i64
+wait_ticks_for(lim, bytes) -> i64
+refund(lim&, bytes) -> i64
+reset(lim&, now_tick) -> i64
+limiter_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |

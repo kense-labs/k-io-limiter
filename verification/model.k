@@ -33,4 +33,16 @@ fn main() {
             }
         }
     }
+    for req in 0..8 {
+        var lim = io_limiter::Limiter { burst: 6, rate_per_tick: 2, tokens: 1, last_tick: 0, consumed_total: 0 };
+        let av = io_limiter::available(lim, 2);
+        var g: i64 = 0;
+        let rc = io_limiter::take_up_to(lim, 2, req, g);
+        let want_g = if req < 5 { req } else { 5 };
+        let ref_n = io_limiter::refund(lim, 2);
+        let want_ref = if 2 < (6 - (5 - want_g)) { 2 } else { 6 - (5 - want_g) };
+        let ok = av == 5 && rc == 0 && g == want_g && ref_n == want_ref && io_limiter::reset(lim, 5) == 0 && lim.tokens == 6 && lim.consumed_total == 0;
+        law(k, true, ok, ok);
+        k += 1;
+    }
 }

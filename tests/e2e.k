@@ -21,5 +21,10 @@ fn main() {
     assert(rc_inv == 1 && g == 0);
     assert(io_limiter::limiter_diagnostic(0) == "ok");
     assert(io_limiter::limiter_diagnostic(rc_inv) == "invalid limiter config or request");
+    // 05: available, take_up_to, refund, reset
+    assert(io_limiter::available(lim2, 4) == 4 && io_limiter::available(lim2, 1) == -1);
+    assert(io_limiter::take_up_to(lim2, 4, 10, g) == 0 && g == 4 && lim2.tokens == 0);
+    assert(io_limiter::refund(lim2, 3) == 3 && lim2.tokens == 3);
+    assert(io_limiter::reset(lim2, 10) == 0 && lim2.tokens == 5 && lim2.last_tick == 10 && lim2.consumed_total == 0);
     print("E2E OK");
 }

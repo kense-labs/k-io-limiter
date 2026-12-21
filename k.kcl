@@ -1,6 +1,6 @@
 package {
     name = "io_limiter"
-    version = "0.1.3"
+    version = "0.2.0"
     license = "MIT"
     edition = "2026"
     description = "K0014 K 流量配额 (基础库 / 字节与流)"
