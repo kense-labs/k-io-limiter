@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `364f45ccc94db311a8e36d9261707c4a6e0c52c7`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `786714732c120f418629597515a6d225b3627f73`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为令牌桶流量配额器，按单调时钟补充令牌并封顶于突发上限，单次扣减要么全额放行要么不消费任何令牌。
-- [独立判据及枚举](model.k) 生成 216 个观察值，期望为真的有 86 个，为假的有 130 个。
+- [独立判据及枚举](model.k) 生成 224 个观察值，期望为真的有 94 个，为假的有 130 个。
 - 输入边界为突发上限 2..6、速率 1..2、时间增量 -1..3 与请求字节 0..7 的组合，验证回退时钟拒绝、封顶补充与原子扣减。
-- 契约文件 SHA-256 为 `ce936d347b25573cc93b38cd43aecf396106379d7071f18a351658770c3bccbd`。
+- 契约文件 SHA-256 为 `07b2fe641f9d2fd15e4996d5aa4e16d3fc5de60c53118886ed1204f221a72e10`。
 
 ## 结果
 
 ```text
-states: 431 generated, 216 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=215 Evaluate=215
+states: 447 generated, 224 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=223 Evaluate=223
 VERDICT: PASS
-states: 433 generated, 217 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=216 Evaluate=216
+states: 449 generated, 225 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=224 Evaluate=224
 VERDICT: PASS
 ```
 
