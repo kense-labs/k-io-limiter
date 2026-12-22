@@ -4,5 +4,12 @@
   "mutant": [
     "if bytes > lim.tokens",
     "if bytes >= lim.tokens"
-  ]
+  ],
+  "verifiedBounds": {
+    "full": 224,
+    "prefix": 223,
+    "previousFull": 216,
+    "previousSource": "364f45ccc94db311a8e36d9261707c4a6e0c52c7",
+    "preservedRowsSha256": "32a925e990e32a23a5b5acb0eaec813888aa2545a7667489f7dcab43548a33e7"
+  }
 }
